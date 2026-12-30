@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tran Cao Quoc Dinh, robotics engineer</title>
+<meta name="description" content="Robotics engineer in Ho Chi Minh City: STM32 firmware, ROS 2, state estimation, robot learning and world models. Projects with demo videos and measured results.">
+<meta name="theme-color" content="#f3f5f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tran Cao Quoc Dinh, robotics engineer">
+<meta property="og:description" content="Robots, from motor firmware to world models. Demos and measured results.">
+<!-- After publishing, make this an absolute URL (https://<account>.github.io/assets/img/og.jpg) so LinkedIn shows the picture. -->
+<meta property="og:url" content="https://quocdinhtran.github.io/">
+<meta property="og:image" content="https://quocdinhtran.github.io/assets/img/og.jpg">
+<link rel="canonical" href="https://quocdinhtran.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Tran Cao Quoc Dinh","alternateName":"Trần Cao Quốc Định","jobTitle":"Robotics Engineer","address":{"@type":"PostalAddress","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"alumniOf":"HCMC University of Technology and Education","sameAs":["https://github.com/quocdinhtran","https://github.com/DnhTran","https://www.linkedin.com/in/quocdinhtran"]}
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">Tran Cao Quoc Dinh</a>
+  <nav aria-label="Main">
+    <a href="#robot">Real robot</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <h1>Tran Cao Quoc Dinh builds robots, from motor firmware to world models.</h1>
+  <div class="hero-text">
+    <p>I’m a mechatronics engineer in Ho Chi Minh City. I designed the ROS 2 stack and wrote the STM32 firmware for a hospital delivery robot, and I train the policies and world models that sit above that layer.</p>
+    <p>Open to robotics, ADAS and embedded roles in Ho Chi Minh City and Hanoi.</p>
+    <p class="actions">
+      <a class="button" href="mailto:kentranpr4@gmail.com">Email me</a>
+      <!-- CV: put the PDF at assets/cv.pdf, then remove the comment marks around the next line.
+      <a class="button" href="assets/cv.pdf">CV (PDF)</a>
+      -->
+      <a href="https://github.com/quocdinhtran">GitHub</a>
+      <a href="https://www.linkedin.com/in/quocdinhtran">LinkedIn</a>
+    </p>
+  </div>
+</section>
+
+<section class="reel wrap" aria-label="Project reel">
+  <div class="reel-video">
+    <video id="reel" src="assets/video/reel.mp4" poster="assets/img/reel.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Silent reel of four project demos"></video>
+    <button id="reel-toggle" type="button" aria-label="Pause reel">Pause</button>
+  </div>
+  <!-- data-at = the second in reel.mp4 where this project starts -->
+  <ul class="reel-index">
+    <li><a href="#fleet-rl" data-at="0"><span class="r-name">Off-road robot dog</span><span class="r-num">189 of 200</span><span class="r-note">runs reached the goal. The vendor’s controller: 139.</span></a></li>
+    <li><a href="#shared-sight-city" data-at="5.2"><span class="r-name">Shared-Sight City</span><span class="r-num">40 to 1</span><span class="r-note">collisions per 100 runs, with a pedestrian hidden by a truck.</span></a></li>
+    <li><a href="#openrealityview" data-at="10.4"><span class="r-name">OpenRealityView</span><span class="r-num">0.55</span><span class="r-note">route completion from six cameras. An expert that reads the simulator: 0.58.</span></a></li>
+    <li><a href="#raresimdiff" data-at="15.6"><span class="r-name">RareSimDiff</span><span class="r-num">8× closer</span><span class="r-note">to the requested difficulty than procedural sampling.</span></a></li>
+  </ul>
+</section>
+
+<section class="robot wrap" id="robot">
+  <div class="robot-head">
+    <h2>A delivery robot that finished every mission</h2>
+    <p>My graduation thesis at HCMUTE: an autonomous mecanum-wheel robot for hospital deliveries. I led the team of three and wrote the complete firmware. It was the highest-ranked thesis in its defense committee, at 8.7/10.</p>
+  </div>
+
+  <!-- Thesis video: put the file at assets/video/amr.mp4 and a still at assets/img/amr.jpg, then remove the comment marks around this block.
+  <div class="view">
+    <div class="screen"><video controls preload="none" playsinline poster="assets/img/amr.jpg" width="1280" height="720" src="assets/video/amr.mp4"></video></div>
+    <p class="caption">One of the five autonomous missions.</p>
+  </div>
+  -->
+
+  <dl class="facts">
+    <div><dt>Autonomous missions completed, no collisions</dt><dd>5 of 5</dd></div>
+    <div><dt>Goal accuracy on the real robot</dt><dd>±0.08 m</dd></div>
+    <div><dt>Less drift than wheel odometry alone</dt><dd>40%</dd></div>
+    <div><dt>YOLOv11 per frame on the Jetson</dt><dd>&lt;10 ms</dd></div>
+  </dl>
+
+  <div class="stack" role="group" aria-label="How the robot is split between two computers">
+    <div class="node">
+      <h3>Jetson Orin Nano, ROS 2</h3>
+      <p>YOLOv11 on TensorRT and a U-Net trained on 1,200 auto-labelled frames. A 6-state EKF fuses wheels, IMU and UWB. Nav2 with an MPPI controller drives.</p>
+    </div>
+    <div class="link">
+      <p>UART over DMA, CRC-8 both ways. Motors stop after 200 ms without a command.</p>
+    </div>
+    <div class="node">
+      <h3>STM32F407, C, no RTOS</h3>
+      <p>Four encoder-fed wheel PID loops at 20 Hz, odometry at 30 Hz, and a register-level MPU6050 driver at 100 Hz that recovers a stuck I2C bus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap projects-head">
+    <h2>Projects</h2>
+    <p>Pick a view beside each project to watch it run, check the numbers, or see how it works. Everything here runs in simulation or on recorded data. The first five are independent, AI-assisted research; the last is a team project I led.</p>
+    <nav class="jump" aria-label="Projects">
+      <a href="#fleet-rl">Off-road robot dog</a>
+      <a href="#shared-sight-city">Shared-Sight City</a>
+      <a href="#openrealityview">OpenRealityView</a>
+      <a href="#raresimdiff">RareSimDiff</a>
+      <a href="#localization-ecu">Localization ECU</a>
+      <a href="#occupancy-lab">4D Occupancy Lab</a>
+    </nav>
+  </div>
+
+  <!-- Each .view below becomes one entry in the list beside the screen. The entry's picture is assets/img/thumb/<view id>.jpg. -->
+
+  <article class="project wrap" id="fleet-rl">
+    <header>
+      <h3>Off-road robot dog</h3>
+      <p class="lead">Reinforcement learning on top of a vendor’s walking controller, for a Lite3 quadruped that cannot see the ground.</p>
+      <p class="links"><a href="https://github.com/quocdinhtran/Robot-loop">Code</a> <a href="https://github.com/quocdinhtran/Robot-loop/blob/HEAD/docs/SLIP64_REPORT.md">Slippery-floor report (Vietnamese)</a></p>
+    </header>
+    <dl class="facts">
+      <div><dt>outdoor runs reached the goal. The vendor’s controller: 139</dt><dd>189 of 200</dd></div>
+      <div><dt>stairs climbed in all 32 runs. The vendor’s controller fails at 8 cm</dt><dd>15 cm</dd></div>
+      <div><dt>two-legged stands held for 10 seconds</dt><dd>32 of 32</dd></div>
+      <div><dt>score on icy floors, with 128 humanoids it never trained on. Vendor: 0.52</dt><dd>0.67</dd></div>
+    </dl>
+    <div class="viewer" data-label="Off-road robot dog">
+      <div class="view" id="dog-compare" data-title="Side by side" data-note="Vendor’s controller against mine, 26 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/fleet-rl-compare.jpg" width="1440" height="640" src="assets/video/fleet-rl-compare.mp4"></video></div>
+        <p class="caption">The vendor’s robot sticks on the rocks and falls on the slope. Mine reaches the goal on the slope and the mud, and is still walking over the rocks when the clip ends.</p>
+      </div>
+      <div class="view" id="dog-forest" data-title="Forest trail" data-note="43 m in sun, storm and snow, 36 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/fleet-rl-forest.jpg" width="1280" height="720" src="assets/video/fleet-rl-forest.mp4"></video></div>
+        <p class="caption">The learned policy on a 43 m forest trail. The scored runs used five separate terrains measured by LiDAR.</p>
+      </div>
+      <div class="view" id="dog-terrains" data-title="Five terrains" data-note="Where the 50 extra runs come from">
+        <div class="screen panel">
+          <table class="chart bars" style="--max:40">
+            <caption>Runs that reached the goal, out of 40 per terrain<span class="key"><span><i class="k-ref"></i>Vendor’s controller</span><span><i class="k-mine"></i>My policy</span></span></caption>
+            <thead class="vh"><tr><th>Terrain</th><th>Vendor’s controller, then my policy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Paved hillside road</th><td><span class="bar ref" style="--v:40">40</span><span class="bar mine" style="--v:40">40</span></td></tr>
+              <tr><th scope="row">Muddy work site</th><td><span class="bar ref" style="--v:39">39</span><span class="bar mine" style="--v:37">37</span></td></tr>
+              <tr><th scope="row">Leaf-covered trail</th><td><span class="bar ref" style="--v:38">38</span><span class="bar mine" style="--v:39">39</span></td></tr>
+              <tr><th scope="row">Forest slope</th><td><span class="bar ref" style="--v:21">21</span><span class="bar mine" style="--v:39">39</span></td></tr>
+              <tr><th scope="row">Rocky forest trail</th><td><span class="bar ref" style="--v:1">1</span><span class="bar mine" style="--v:34">34</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Eight runs in each of five weathers, on every terrain. Rocks and slopes make the difference, not rain or wind.</p>
+      </div>
+      <div class="view" id="dog-stairs" data-title="Stairs" data-note="From 5 to 15 cm steps">
+        <div class="screen panel">
+          <table class="chart bars" style="--max:32">
+            <caption>Runs that climbed all eight steps, out of 32<span class="key"><span><i class="k-ref"></i>Vendor’s controller</span><span><i class="k-mine"></i>My policy</span></span></caption>
+            <thead class="vh"><tr><th>Step height</th><th>Vendor’s controller, then my policy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">5 cm</th><td><span class="bar ref" style="--v:32">32</span><span class="bar mine" style="--v:32">32</span></td></tr>
+              <tr><th scope="row">8 cm</th><td><span class="bar ref" style="--v:0">0</span><span class="bar mine" style="--v:32">32</span></td></tr>
+              <tr><th scope="row">10 cm</th><td><span class="bar ref" style="--v:0">0</span><span class="bar mine" style="--v:32">32</span></td></tr>
+              <tr><th scope="row">12 cm</th><td><span class="bar ref" style="--v:0">0</span><span class="bar mine" style="--v:32">32</span></td></tr>
+              <tr><th scope="row">15 cm</th><td><span class="bar ref" style="--v:0">0</span><span class="bar mine" style="--v:32">32</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">The first version, after 33 minutes of training. It still trips, about six times on the way up 15 cm steps.</p>
+      </div>
+      <div class="view" id="dog-stand" data-title="On two legs" data-note="32 of 32 held for 10 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/fleet-rl-stand.jpg" width="640" height="480" src="assets/video/fleet-rl-stand.mp4"></video></div>
+        <p class="caption">It also spins slowly and its legs pass through each other, so it would not work on hardware yet.</p>
+      </div>
+      <div class="view" id="dog-how" data-title="How it works" data-note="What is given, what I trained">
+        <div class="screen panel">
+          <p class="flow-key key"><span><i class="k-ref"></i>Given</span><span><i class="k-mine"></i>Mine</span></p>
+          <ol class="flow">
+            <li class="given"><strong>What it feels</strong><span>Body tilt, joint angles and about one second of memory. No camera, no map.</span></li>
+            <li class="given"><strong>Vendor’s controller</strong><span>Proposes a target for each of the 12 leg joints.</span></li>
+            <li class="mine"><strong>My policy</strong><span>Adds a limited correction to every joint, learned with PPO.</span></li>
+            <li class="mine"><strong>Practice</strong><span>1,024 simulated robots train at once in MuJoCo, on 48 different staircases.</span></li>
+            <li class="mine"><strong>Test</strong><span>New starting points, with the pass marks written down before the run.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="view" id="dog-next" data-title="Next: one that can see" data-note="Still in training, 12 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/fleet-rl-next.jpg" width="1280" height="720" src="assets/video/fleet-rl-next.mp4"></video></div>
+        <p class="caption">A wheeled robot dog with a LiDAR and a depth camera. The insets show its colour camera, its depth camera and the height map it builds from both. No results yet.</p>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What I built</h4><p>The training environments, the policy, and tests against the vendor’s own controller, for a quadruped and for the DR02 humanoid.</p><p class="tools">Python, MuJoCo, PPO, residual RL</p></div>
+      <div><h4>What the numbers say</h4><p>The policy learned on stairs and had never seen outdoor terrain before the test. In 54 paired runs only mine reached the goal; in 4, only the vendor’s did.</p></div>
+      <div><h4>What still fails</h4><p>On 15 cm stairs as slippery as snow, this policy fell in all 8 runs. The next version climbs them in 14 of 16 but stumbles more on low steps. Each result comes from one training seed.</p></div>
+    </div>
+  </article>
+
+  <article class="project wrap" id="shared-sight-city">
+    <header>
+      <h3>Shared-Sight City</h3>
+      <p class="lead">Cars, parked vehicles and street cameras tell each other what they see, so a car knows about the person behind the truck.</p>
+      <p class="links"><span>Private repository, walkthrough on request</span></p>
+    </header>
+    <dl class="facts">
+      <div><dt>collisions per 100 runs when a person steps out from behind a truck</dt><dd>40 to 1</dd></div>
+      <div><dt>collisions by day in 64 runs, with a real camera detector’s mistakes</dt><dd>5 to 0</dd></div>
+      <div><dt>less radio traffic when the sources agree on who speaks, at the same speed</dt><dd>68%</dd></div>
+      <div><dt>cars moving through a district with 170 people</dt><dd>54</dd></div>
+    </dl>
+    <div class="viewer" data-label="Shared-Sight City">
+      <div class="view" id="city-film" data-title="The film" data-note="Alone against shared, 46 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/shared-sight-city.jpg" width="1280" height="720" src="assets/video/shared-sight-city.mp4"></video></div>
+        <p class="caption">Rendered from recorded simulation runs, with Vietnamese captions. In the split view, the left car drives alone and the right car gets shared information.</p>
+      </div>
+      <div class="view" id="city-hidden" data-title="The hidden person" data-note="From the driver’s seat">
+        <div class="screen"><a class="zoom" href="assets/img/city-hidden-person.jpg"><img src="assets/img/city-hidden-person.jpg" width="1600" height="900" loading="lazy" alt="View over the bonnet: a parked truck hides the crossing. A label marks a pedestrian behind it, reported by a street camera and a parked car."></a></div>
+        <p class="caption">This car cannot see the person behind the truck. The street camera and a parked car ahead can, and their report reaches it 170 ms later.</p>
+      </div>
+      <div class="view" id="city-street" data-title="Who vouches for the road" data-note="Every stretch has a source">
+        <div class="screen"><a class="zoom" href="assets/img/city-street.jpg"><img src="assets/img/city-street.jpg" width="1600" height="900" loading="lazy" alt="A green bus from above. The lane ahead is divided into blue, green and red cells, with thin arcs to the vehicles that are sharing."></a></div>
+        <p class="caption">The bus sees the blue cells itself. Two other sources confirm the green ones. Nobody vouches for the red ones, so it slows down.</p>
+      </div>
+      <div class="view" id="city-district" data-title="The district" data-note="54 cars, 170 people">
+        <div class="screen"><a class="zoom" href="assets/img/city-district.jpg"><img src="assets/img/city-district.jpg" width="1600" height="900" loading="lazy" alt="The whole simulated district from the air: apartment blocks, a park with a lake, and streets with moving cars."></a></div>
+        <p class="caption">The full test area, drawn with Three.js. Positions, clocks and radio messages all carry errors.</p>
+      </div>
+      <div class="view" id="city-collisions" data-title="When sharing helps" data-note="And when it makes things worse">
+        <div class="screen panel">
+          <table class="chart dumbbell" style="--min:0;--max:45">
+            <caption>Share of runs that ended in a collision<span class="key"><span><i class="k-ref dot"></i>Driving alone</span><span><i class="k-mine dot"></i>With shared sight</span></span></caption>
+            <thead class="vh"><tr><th>Situation</th><th>Chart</th><th>Collisions, alone to shared</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Steps out from behind a truck</th><td class="plot"><i class="join" style="--a:1;--b:40"></i><i class="pt ref" style="--v:40"></i><i class="pt mine" style="--v:1"></i></td><td class="val">40 to 1 <small>of 100</small></td></tr>
+              <tr><th scope="row">Stops on seeing the car</th><td class="plot"><i class="join" style="--a:4;--b:10.75"></i><i class="pt ref" style="--v:10.75"></i><i class="pt mine" style="--v:4"></i></td><td class="val">43 to 16 <small>of 400</small></td></tr>
+              <tr><th scope="row">Never stops, severe only</th><td class="plot"><i class="join" style="--a:5;--b:16"></i><i class="pt ref" style="--v:16"></i><i class="pt mine" style="--v:5"></i></td><td class="val">64 to 20 <small>of 400</small></td></tr>
+              <tr><th scope="row">Never stops, any collision</th><td class="plot"><i class="join" style="--a:17.75;--b:20.75"></i><i class="pt ref" style="--v:17.75"></i><i class="pt mine" style="--v:20.75"></i></td><td class="val">71 to 83 <small>of 400</small></td></tr>
+              <tr><th scope="row">Steps out very late</th><td class="plot"><i class="join" style="--a:7;--b:41"></i><i class="pt ref" style="--v:7"></i><i class="pt mine" style="--v:41"></i></td><td class="val">7 to 41 <small>of 100</small></td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="--v:0">0%</span><span style="--v:20">20%</span><span style="--v:40">40%</span></td><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="view" id="city-eyes" data-title="With real camera mistakes" data-note="Day and night">
+        <div class="screen panel">
+          <table class="chart bars" style="--max:41">
+            <caption>Collisions across the whole district<span class="key"><span><i class="k-ref"></i>Driving alone</span><span><i class="k-mine"></i>With shared sight</span></span></caption>
+            <thead class="vh"><tr><th>Light and sensors</th><th>Alone, then shared</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Day, camera only <small>64 runs</small></th><td><span class="bar ref" style="--v:5">5</span><span class="bar mine" style="--v:0">0</span></td></tr>
+              <tr><th scope="row">Day, camera and LiDAR <small>24 runs</small></th><td><span class="bar ref" style="--v:0">0</span><span class="bar mine" style="--v:0">0</span></td></tr>
+              <tr><th scope="row">Night, camera and LiDAR <small>64 runs</small></th><td><span class="bar ref" style="--v:1">1</span><span class="bar mine" style="--v:1">1</span></td></tr>
+              <tr><th scope="row">Night, camera only <small>64 runs</small></th><td><span class="bar ref" style="--v:41">41</span><span class="bar mine" style="--v:6">6</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">I measured how often a ready-made detector misses people in 74 real PandaSet scenes: 6.7% by day, 31.8% at night. The simulated cars then missed people at those rates.</p>
+      </div>
+      <div class="view" id="city-how" data-title="How it works" data-note="From sensor to brake">
+        <div class="screen panel">
+          <ol class="flow">
+            <li><strong>Sensors</strong><span>Every car, parked vehicle and street camera sees only what is not hidden from it.</span></li>
+            <li><strong>Radio</strong><span>Messages arrive late or not at all. Each source decides for itself whether it has something new to say.</span></li>
+            <li><strong>Fusion</strong><span>Kalman tracks from several sources are merged with Covariance Intersection.</span></li>
+            <li><strong>“Clear until”</strong><span>Sources also report which hidden spots are empty, and until when.</span></li>
+            <li><strong>Driver</strong><span>Slows for any stretch nobody vouches for, within fixed braking limits.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What I built</h4><p>The sensors, tracking, lossy radio channel, fusion and driver, and then the district they are tested in.</p><p class="tools">Python, Kalman tracking, Covariance Intersection, Three.js</p></div>
+      <div><h4>What the numbers say</h4><p>The sources decide among themselves who speaks. That cut the talkers from 104 to 41 and the traffic from 293 to 93 kB/s, while average speed went from 19.5 to 19.4 km/h.</p></div>
+      <div><h4>What still fails</h4><p>When someone steps out very late, the warned car slows down and arrives just as they do. Night driving with cameras only is not usable yet, with 6 collisions in 64 runs.</p></div>
+    </div>
+  </article>
+
+  <article class="project wrap" id="openrealityview">
+    <header>
+      <h3>OpenRealityView</h3>
+      <p class="lead">A car sees through six cameras, a world model imagines the next two seconds for 128 plans, and a planner picks one.</p>
+      <p class="links"><a href="https://github.com/quocdinhtran/OpenRealityView---Autonomous-Self-Driving-Car-">Code</a> <a href="https://github.com/quocdinhtran/OpenRealityView---Autonomous-Self-Driving-Car-/blob/HEAD/docs/P6_FINAL_REPORT.md">Final report</a> <a href="https://github.com/quocdinhtran/OpenRealityView---Autonomous-Self-Driving-Car-/blob/HEAD/docs/ARCHITECTURES_TRIED.md">Every architecture tried</a></p>
+    </header>
+    <dl class="facts">
+      <div><dt>route completion on 100 unseen maps, cameras only. An expert that reads the simulator: 0.577</dt><dd>0.554</dd></div>
+      <div><dt>pairs of choices ranked correctly: brake now, or keep going</dt><dd>117 of 139</dd></div>
+      <div><dt>plans imagined at every step, two seconds ahead</dt><dd>128</dd></div>
+      <div><dt>GPU hours for all versions together</dt><dd>44.6</dd></div>
+    </dl>
+    <div class="viewer" data-label="OpenRealityView">
+      <div class="view" id="orv-film" data-title="The film" data-note="90 s, with sound">
+        <div class="screen"><video controls preload="none" playsinline poster="assets/img/openrealityview.jpg" width="1280" height="720" src="assets/video/openrealityview-film.mp4"></video></div>
+        <p class="caption">The whole project in 90 seconds: six cameras, a world model, and one moment with two futures.</p>
+      </div>
+      <div class="view" id="orv-imagine" data-title="It imagines plans" data-note="Coloured by predicted risk">
+        <div class="screen"><a class="zoom" href="assets/img/openrealityview-imagine.jpg"><img src="assets/img/openrealityview-imagine.jpg" width="1280" height="720" loading="lazy" alt="A red car from above with seven possible paths fanning out ahead, coloured by predicted risk."></a></div>
+        <p class="caption">Seven of the 128 plans the planner weighs at every step. It refines them six times before it steers.</p>
+      </div>
+      <div class="view" id="orv-futures" data-title="One moment, two futures" data-note="93% risk against 6%">
+        <div class="screen"><a class="zoom" href="assets/img/openrealityview-two-futures.jpg"><img src="assets/img/openrealityview-two-futures.jpg" width="1280" height="720" loading="lazy" alt="Two frames of the same moment: on the left the red car hits a truck, on the right it has braked in time."></a></div>
+        <p class="caption">The model gave 93% risk to keeping course and 6% to braking. Replayed in the simulator, the first crashed and the second did not. This is one chosen example of 139.</p>
+      </div>
+      <div class="view" id="orv-cockpit" data-title="The cockpit" data-note="Replay any drive, frame by frame">
+        <div class="screen"><a class="zoom" href="assets/img/openrealityview-cockpit.jpg"><img src="assets/img/openrealityview-cockpit.jpg" width="1280" height="720" loading="lazy" alt="The replay page: the car at night with its planned path, speed, predicted risk and camera view."></a></div>
+        <p class="caption">An interactive page that shows the plan, the predicted risk and all six cameras for a recorded drive.</p>
+      </div>
+      <div class="view" id="orv-results" data-title="Driving results" data-note="100 maps it never trained on">
+        <div class="screen panel">
+          <table class="chart interval" style="--min:0.4;--max:0.65">
+            <caption>Route completion on 100 unseen maps, with 95% intervals</caption>
+            <thead class="vh"><tr><th>Driver</th><th>Chart</th><th>Route completion</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Expert, reads the simulator state</th><td class="plot"><i class="ci ref" style="--a:.533;--b:.623"></i><i class="pt ref" style="--v:.577"></i></td><td class="val">0.577</td></tr>
+              <tr><th scope="row">Imitation, six cameras</th><td class="plot"><i class="ci mine" style="--a:.514;--b:.593"></i><i class="pt mine" style="--v:.554"></i></td><td class="val">0.554</td></tr>
+              <tr><th scope="row">Imitation with a latent prediction loss</th><td class="plot"><i class="ci mine" style="--a:.464;--b:.556"></i><i class="pt mine" style="--v:.509"></i></td><td class="val">0.509</td></tr>
+              <tr><th scope="row">Imitation, a tenth of the maps</th><td class="plot"><i class="ci mine" style="--a:.435;--b:.531"></i><i class="pt mine" style="--v:.483"></i></td><td class="val">0.483</td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="--v:.4">0.4</span><span style="--v:.5">0.5</span><span style="--v:.6">0.6</span></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="caption">The best camera driver came from imitation learning, not from the world-model planner. It collided on 50% of maps, the expert on 31%.</p>
+      </div>
+      <div class="view" id="orv-how" data-title="How it works" data-note="From pixels to steering">
+        <div class="screen panel">
+          <p class="flow-key key"><span><i class="k-ref"></i>Frozen or given</span><span><i class="k-mine"></i>Mine</span></p>
+          <ol class="flow">
+            <li class="given"><strong>Six cameras</strong><span>256 × 144 pixels each. No LiDAR, no radar, no map image.</span></li>
+            <li class="given"><strong>DINOv2-S</strong><span>22.1 million frozen parameters turn each moment into 48 tokens.</span></li>
+            <li class="mine"><strong>World model</strong><span>1.86 million trained parameters predict collisions, leaving the road and progress.</span></li>
+            <li class="mine"><strong>Planner</strong><span>128 plans, refined six times, then one steering and throttle command.</span></li>
+            <li class="mine"><strong>Crash replay</strong><span>Each incident is replayed with the other choice and becomes new training data.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What I built</h4><p>The whole path in the MetaDrive simulator: data collection, training, planning, closed-loop tests, and tools that replay a crash and try the other choice.</p><p class="tools">Python, PyTorch, DINOv2, JEPA, CEM, MetaDrive, Three.js</p></div>
+      <div><h4>What the numbers say</h4><p>An offline check now stops weak models before they drive. It rejected two of them after 2.6 and 8.6 GPU hours, where the driving tests were estimated at 26 hours each.</p></div>
+      <div><h4>What still fails</h4><p>Planning with the world model does not beat plain imitation yet. Four versions failed for four different reasons, each traced in the report.</p></div>
+    </div>
+  </article>
+
+  <article class="project wrap" id="raresimdiff">
+    <header>
+      <h3>RareSimDiff</h3>
+      <p class="lead">A diffusion model that writes rare accidents for robots to practise on: slipping objects, moving obstacles, failing sensors.</p>
+      <p class="links"><a href="https://github.com/quocdinhtran/Diffusion_model-">Code</a> <a href="https://github.com/quocdinhtran/Diffusion_model-/blob/HEAD/results/campaign_6989f29631/campaign/REPORT.md">Results report</a></p>
+    </header>
+    <dl class="facts">
+      <div><dt>closer to the requested difficulty than procedural sampling</dt><dd>8×</dd></div>
+      <div><dt>of generated scenes pass every physics check</dt><dd>92%</dd></div>
+      <div><dt>percentage points more success for the learned controller than the scripted one</dt><dd>+6.3</dd></div>
+      <div><dt>for the full study, on one RTX 4090</dt><dd>0.86 h</dd></div>
+    </dl>
+    <div class="viewer" data-label="RareSimDiff">
+      <div class="view" id="rare-lab" data-title="Four accidents" data-note="Generated, then simulated, 43 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/raresimdiff.jpg" width="1280" height="720" src="assets/video/raresimdiff-lab.mp4"></video></div>
+        <p class="caption">The model denoises a scene, then MuJoCo plays it for two controllers. These are the first valid samples, not selected ones.</p>
+      </div>
+      <div class="view" id="rare-wins" data-title="A grasp with bad sensors" data-note="Scripted against learned, 11 s">
+        <div class="screen"><video controls muted preload="none" playsinline poster="assets/img/raresimdiff-wins.jpg" width="1280" height="720" src="assets/video/raresimdiff-wins.mp4"></video></div>
+        <p class="caption">The robot sees the box several centimetres from where it is. The scripted controller misses and the learned one holds it. This scene was picked to show the difference; it is not typical.</p>
+      </div>
+      <div class="view" id="rare-results" data-title="Did it help?" data-note="Gains with 95% intervals">
+        <div class="screen panel">
+          <table class="chart interval zero" style="--min:-3;--max:8">
+            <caption>Change in success rate, percentage points, with 95% intervals</caption>
+            <thead class="vh"><tr><th>Comparison</th><th>Chart</th><th>Difference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Learned policy over scripted, all events</th><td class="plot"><i class="ci mine" style="--a:5.1;--b:7.4"></i><i class="pt mine" style="--v:6.3"></i></td><td class="val">+6.3</td></tr>
+              <tr><th scope="row">Learned policy over scripted, rare events</th><td class="plot"><i class="ci mine" style="--a:3.9;--b:7.2"></i><i class="pt mine" style="--v:5.4"></i></td><td class="val">+5.4</td></tr>
+              <tr><th scope="row">Diffusion over procedural training data, rare events</th><td class="plot"><i class="ci ref" style="--a:-.5;--b:2.3"></i><i class="pt ref" style="--v:.9"></i></td><td class="val">+0.9</td></tr>
+              <tr><th scope="row">Diffusion over no extra data, rare events</th><td class="plot"><i class="ci ref" style="--a:-2.2;--b:.3"></i><i class="pt ref" style="--v:-.9"></i></td><td class="val">−0.9</td></tr>
+            </tbody>
+            <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span style="--v:0">0</span><span style="--v:4">+4</span><span style="--v:8">+8</span></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="caption">Blue results are clearly above zero. Grey ones include zero, so they show no difference.</p>
+      </div>
+      <div class="view" id="rare-how" data-title="How it works" data-note="From a request to a tested scene">
+        <div class="screen panel">
+          <ol class="flow">
+            <li><strong>Request</strong><span>An event, such as a slipping object, and a difficulty between 0 and 1.</span></li>
+            <li><strong>Diffusion transformer</strong><span>7.5 million parameters, trained on 99,717 simulated scenes.</span></li>
+            <li><strong>Repair</strong><span>Overlaps and out-of-range values are corrected, then the geometry is checked.</span></li>
+            <li><strong>Dry run</strong><span>MuJoCo settles the scene and plays the event once. Bad scenes are thrown away.</span></li>
+            <li><strong>Practice</strong><span>A residual PPO policy trains on the accepted scenes and is tested on held-out ones.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What I built</h4><p>The scene generator, the physics checks, the robot policies and the study that compares them, plus the 3D lab in the videos.</p><p class="tools">Python, PyTorch, DiT, DDIM, MuJoCo, PPO</p></div>
+      <div><h4>What the numbers say</h4><p>Asked for a given difficulty, the model misses by 0.0068 on average on a 0 to 1 scale. Procedural sampling misses by 0.0571.</p></div>
+      <div><h4>What still fails</h4><p>The generated accidents did not train a better policy than procedural ones. No policy did well on scenes outside the training range, at about 14% success.</p></div>
+    </div>
+  </article>
+
+  <article class="project wrap" id="localization-ecu">
+    <header>
+      <h3>GNSS-denied localization ECU</h3>
+      <p class="lead">Keeps a car’s position through tunnels and dense streets, and says how wrong it could be. Written in C on AUTOSAR Classic-style layers.</p>
+      <p class="links"><span>Private repository, walkthrough on request</span></p>
+    </header>
+    <dl class="facts">
+      <div><dt>position error after driving 1.6 km without satellite signal</dt><dd>5.6 m</dd></div>
+      <div><dt>signal losses ended inside the error bound the ECU declared</dt><dd>23 of 25</dd></div>
+      <div><dt>simulated double power cuts, with no stored data lost</dt><dd>552,060</dd></div>
+      <div><dt>for one filter cycle on a desktop PC. The budget is 10 ms</dt><dd>0.3 µs</dd></div>
+    </dl>
+    <div class="viewer" data-label="GNSS-denied localization ECU">
+      <div class="view" id="ecu-drive" data-title="Replay a real drive" data-note="Interactive, 11 km in 35 s">
+        <div class="screen panel replay" id="drive">
+          <canvas role="img" aria-label="Map of an 11 km drive. The stretches without satellite signal, where the ECU works out the position alone, are drawn in blue."></canvas>
+          <p class="key"><span><i class="k-ref"></i>Satellite signal</span><span><i class="k-mine"></i>No signal, position from the ECU alone</span></p>
+          <div class="replay-bar"><button type="button">Play</button><input type="range" min="0" max="1" value="1" step="1" aria-label="Time in the drive"></div>
+          <p class="status">The replay needs JavaScript.</p>
+        </div>
+        <p class="caption">The ECU’s own output on a recorded drive through Korean city streets, from the KAIST Complex Urban dataset. The car loses its precise satellite fix eleven times.</p>
+      </div>
+      <div class="view" id="ecu-outages" data-title="All 25 signal losses" data-note="Error against distance">
+        <div class="screen panel">
+          <div id="outages" class="scatter">
+            <p class="chart-title">Position error when the signal returned</p>
+            <div class="key"><span><i class="k-mine dot"></i>Within the ECU’s own error bound (23)</span><span><i class="k-out"></i>Outside it (2)</span></div>
+            <div class="canvas"></div>
+          </div>
+        </div>
+        <div class="caption"><p>Three recorded drives from the same dataset. Point at a mark for its details.</p><details><summary>Show the numbers</summary><div class="scroll" id="outage-table"></div></details></div>
+      </div>
+      <div class="view" id="ecu-how" data-title="How it works" data-note="Two ECUs on a CAN bus">
+        <div class="screen panel">
+          <ol class="flow">
+            <li><strong>Recorded drive</strong><span>Wheel speed and gyro at 100 Hz, satellite fixes once a second.</span></li>
+            <li><strong>Vehicle ECU</strong><span>Sends motion over CAN with a checksum and a counter, so lost or damaged frames are caught.</span></li>
+            <li><strong>Localization ECU</strong><span>An extended Kalman filter updates the position every 10 ms.</span></li>
+            <li><strong>Error bound</strong><span>Turns the filter’s uncertainty into metres, or says “unknown” when it cannot vouch.</span></li>
+            <li><strong>Faults</strong><span>Stored to survive a power cut at any moment, and read out over UDS.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What I built</h4><p>The filter, the end-to-end protection, the signal and diagnostic layers, crash-safe storage, and a generator that turns ARXML into the runtime code.</p><p class="tools">C, CAN, AUTOSAR E2E, EKF, SocketCAN, UDS, Python tooling</p></div>
+      <div><h4>What the numbers say</h4><p>Even after more than two kilometres without signal, the error was 4.5 m. The two losses outside the bound missed it by 10 and 4 cm.</p></div>
+      <div><h4>What still fails</h4><p>These three drives were also used for tuning, so a test on unseen drives is still to come. It runs on Linux, not yet on an automotive microcontroller.</p></div>
+    </div>
+  </article>
+
+  <article class="project wrap" id="occupancy-lab">
+    <header>
+      <h3>4D Occupancy Lab</h3>
+      <p class="lead">A workbench that helps ADAS engineers decide whether a car needs LiDAR or radar, and tells them when the evidence is too thin to decide.</p>
+      <p class="links"><span>Private team repository, walkthrough on request</span></p>
+    </header>
+    <dl class="facts">
+      <div><dt>occupancy mIoU from adding LiDAR to cameras, over 10 scenes</dt><dd>+0.218</dd></div>
+      <div><dt>from adding radar as well, less than the spread between training seeds</dt><dd>+0.0035</dd></div>
+      <div><dt>project in the VinUniversity AI20K programme</dt><dd>Top 10</dd></div>
+      <div><dt>people on the team, which I led</dt><dd>4</dd></div>
+    </dl>
+    <div class="viewer" data-label="4D Occupancy Lab">
+      <div class="view" id="occ-matrix" data-title="The decision matrix" data-note="Conditions against sensor sets">
+        <div class="screen"><a class="zoom" href="assets/img/occupancy-overview.jpg"><img src="assets/img/occupancy-overview.jpg" width="1500" height="1180" loading="lazy" alt="A dark dashboard with a table: driving conditions as rows, camera, LiDAR and radar set-ups as columns, an evidence label in every cell."></a></div>
+        <p class="caption">Each cell shows the gain, the number of scenes behind it and how strong that evidence is. The interface is in Vietnamese. Select the picture to enlarge it.</p>
+      </div>
+      <div class="view" id="occ-frame" data-title="Down to one frame" data-note="Camera, LiDAR and occupancy">
+        <div class="screen"><a class="zoom" href="assets/img/occupancy-investigation.jpg"><img src="assets/img/occupancy-investigation.jpg" width="1500" height="1000" loading="lazy" alt="One street scene shown three ways: camera image, LiDAR points from above, and predicted occupancy with a selected region."></a></div>
+        <p class="caption">From a driving condition down to one moment and one region of the map, with a timeline of errors underneath.</p>
+      </div>
+      <div class="view" id="occ-how" data-title="How it works" data-note="From sensors to a decision">
+        <div class="screen panel">
+          <ol class="flow">
+            <li><strong>nuScenes data</strong><span>Six cameras, a LiDAR and five radars on a test car.</span></li>
+            <li><strong>BEVFusion</strong><span>A frozen, published model turns them into one bird’s-eye view.</span></li>
+            <li><strong>Occupancy heads</strong><span>One per sensor set, marking space as free, occupied or unknown.</span></li>
+            <li><strong>Evidence ledger</strong><span>Fixed rules, not a language model, grade every comparison.</span></li>
+            <li><strong>Engineer</strong><span>Asks the copilot, reads the evidence and signs the decision.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="story">
+      <div><h4>What we built</h4><p>The evaluation pipeline, the evidence ledger, the workbench and an AI copilot that refuses to give driving commands.</p><p class="tools">Python, PyTorch, BEVFusion, nuScenes, FastAPI, LangGraph</p></div>
+      <div><h4>What the numbers say</h4><p>LiDAR is worth it: occupancy mIoU rose in every tested condition. The radar gain changed sign between scenes, so the tool reports it as undecided.</p></div>
+      <div><h4>What still fails</h4><p>Most driving conditions have only one to five scenes, too few for a significance test. There is no camera-only version of the backbone yet, and the forecast has too little evidence to use.</p></div>
+    </div>
+  </article>
+</section>
+
+<section class="more wrap">
+  <h2>Also built</h2>
+  <ul>
+    <li><h3><a href="https://github.com/quocdinhtran/Laplace-Information-Filter-LIFE-">Laplace information filter</a></h3><p>Visual navigation and SLAM in C++23 with no covariance matrix anywhere in the filter. On a drone flight, net displacement stayed within 4% of GPS. The room-mapping scenario missed its targets.</p><p class="meta">C++23, OpenCV, Eigen, VTK.</p></li>
+    <li><h3>Lyapunov-JEPA</h3><p>A video world model that learns how stable a system is from pixels alone. Position and velocity can be read back from its latent state with R² of 0.95 to 0.98 on two simulated systems.</p><p class="meta">In progress. PyTorch, MuJoCo.</p></li>
+    <li><h3><a href="https://github.com/DnhTran/tcs34725-i2c-linux-driver-and-test">TCS34725 Linux driver</a></h3><p>An I2C kernel module for a colour sensor, with a device tree overlay, a character device and ioctl control of gain and integration time.</p><p class="meta">C, Raspberry Pi.</p></li>
+  </ul>
+</section>
+
+<section class="experience wrap" id="experience">
+  <h2>Experience</h2>
+  <ol>
+    <li><p class="when">Oct to Dec 2026</p><div><h3>Robotics Engineering Intern, VinRobotics</h3><p>Proposed and built an architecture that runs vision-language-action models, imitation policies and world models behind one interface, and compared them in repeated trials on a physical humanoid. Results are confidential.</p></div></li>
+    <li><p class="when">Sep 2023 to Jul 2026</p><div><h3>Research Assistant, Autonomous Vehicle Lab, HCMUTE</h3><p>Perception, localization, path planning and MPC tracking for autonomous driving, with hands-on work on AMRs, AGVs, drones and a 6-DoF arm. Advised the lab’s Bosch Future Mobility Challenge team.</p></div></li>
+    <li><p class="when">Sep to Dec 2026</p><div><h3>Applied AI Talent Program (AI20K), VinUniversity</h3><p>A selective 12-week program. Led a Top 10 project.</p></div></li>
+    <li><p class="when">Aug 2022 to Aug 2026</p><div><h3>B.Eng. in Mechatronics, HCMUTE</h3><p>HCMC University of Technology and Education. GPA 7.66/10, thesis 8.7/10.</p></div></li>
+  </ol>
+  <h2 class="skills-title">Tools I work with</h2>
+  <dl class="skills">
+    <div><dt>Embedded</dt><dd>C, STM32F4 at HAL and register level, ESP32, CAN, I2C, SPI, UART, DMA, Linux kernel drivers, device tree</dd></div>
+    <div><dt>Robot software</dt><dd>C++, Python, ROS 2, Nav2, MPPI, MPC, EKF/UKF, VIO, Jetson, Docker, CMake</dd></div>
+    <div><dt>Perception</dt><dd>PyTorch, TensorRT, YOLO, U-Net, BEVFusion, DINOv2, camera, LiDAR and radar fusion</dd></div>
+    <div><dt>Robot learning</dt><dd>PPO, residual RL, ACT, Diffusion Policy, VLA models, JEPA world models, MuJoCo, LeRobot</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for robots, vehicles or the firmware inside them?</h2>
+    <p class="contact-links"><a href="mailto:kentranpr4@gmail.com">kentranpr4@gmail.com</a> <a href="https://www.linkedin.com/in/quocdinhtran">LinkedIn</a> <a href="https://github.com/quocdinhtran">GitHub</a></p>
+    <p class="credits">Trần Cao Quốc Định, 2026. Terrain in the robot dog videos comes from the <a href="https://arxiv.org/abs/2602.18164">GrandTour dataset</a> (Robotic Systems Lab, ETH Zurich), adapted by <a href="https://github.com/Jokejoker-designer/real2dsim">real2dsim</a>; the three robot dog videos made on it and the reel are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Robot models by DeepRobotics. The drive replay is computed from the <a href="https://sites.google.com/view/complex-urban-dataset">KAIST Complex Urban dataset</a>, and the street scenes in the occupancy pictures come from <a href="https://www.nuscenes.org/">nuScenes</a>; both are CC BY-NC-SA 4.0. Typeface: Archivo.</p>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Enlarged picture"><form method="dialog"><button type="submit">Close</button></form><img alt=""></dialog>
+</body>
+</html>
